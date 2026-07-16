@@ -1,0 +1,60 @@
+SS12_HW03_Prompts_NguyenLeVu_N24DTCN094
+
+BÀI TẬP 03: Sinh mã nguồn API Spring Boot từ tài liệu SRS
+
+============================================================
+PROMPT 01 - SINH MÃ NGUỒN API SPRING BOOT
+============================================================
+
+Bạn hãy đóng vai trò là Senior Backend Developer có kinh nghiệm xây dựng API Java Spring Boot cho hệ thống ngân hàng số và eKYC.
+
+Bối cảnh:
+Tài liệu SRS eKYC của ABC Bank đã được phê duyệt. Backend team cần xây dựng nhanh API endpoint cho chức năng "Đăng ký mở tài khoản cơ bản".
+
+Mô tả chức năng từ SRS:
+Khách hàng nhập thông tin cơ bản gồm fullName, phone, email, citizenId. Hệ thống kiểm tra dữ liệu đầu vào, kiểm tra định dạng CCCD, ghi nhận hồ sơ đăng ký mở tài khoản và trả về accountId, accountNumber, status. Trạng thái ban đầu có thể là PENDING vì các bước OCR, Liveness Check và Face Matching sẽ được xử lý ở các module eKYC tiếp theo.
+
+Input Request:
+- fullName
+- phone
+- email
+- citizenId
+
+Output Response:
+- accountId
+- accountNumber
+- status: PENDING hoặc ACTIVE
+
+Yêu cầu sinh mã nguồn:
+1. Sử dụng Java 17 và Spring Boot.
+2. Sinh đầy đủ các class theo mô hình MVC/3-layer:
+   - Entity.
+   - DTO Request.
+   - DTO Response.
+   - Repository.
+   - Service Interface.
+   - Service Implementation.
+   - Controller.
+   - Custom validation cho citizenId 12 số.
+   - Exception handler nếu cần.
+3. Endpoint:
+   - POST /api/v1/accounts/register
+4. Data Validation:
+   - fullName không được rỗng.
+   - phone không được rỗng và đúng định dạng cơ bản.
+   - email không được rỗng và đúng định dạng email.
+   - citizenId không được rỗng và phải gồm đúng 12 chữ số.
+   - Không cho đăng ký trùng citizenId, phone hoặc email.
+5. Chất lượng code:
+   - Có JavaDoc cho class và method quan trọng.
+   - Có comment tiếng Việt ở các đoạn logic xử lý nghiệp vụ.
+   - Code rõ ràng, đúng cấu trúc Spring Boot.
+6. Bonus:
+   - Sinh sơ đồ kiến trúc hệ thống dạng Mermaid mô tả luồng:
+     Client -> Controller -> Service -> Repository -> Database.
+
+Yêu cầu đầu ra:
+- Trả về toàn bộ mã nguồn theo từng file.
+- Mỗi file đặt trong một code block riêng.
+- Có ghi rõ đường dẫn file.
+- Không bỏ sót class nào trong cấu trúc MVC.
